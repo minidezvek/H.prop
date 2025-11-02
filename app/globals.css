@@ -1,0 +1,219 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ===============================
+   VARIABLES PRINCIPALES (modo claro)
+   =============================== */
+@layer base {
+  :root {
+    --background: #ffffff;
+    --foreground: #000000;
+    --card: #ffffff;
+    --card-foreground: #000000;
+    --popover: #ffffff;
+    --popover-foreground: #000000;
+
+    /* Paleta principal Kraken */
+    --primary: #0d1b2a; /* Azul oscuro Kraken */
+    --primary-foreground: #f9fafb;
+    --secondary: #ff6b35; /* Naranja Kraken */
+    --secondary-foreground: #ffffff;
+    --accent: #f59e0b; /* Dorado cálido */
+    --accent-foreground: #1e293b;
+
+    /* Neutros y soporte */
+    --muted: #f3f4f6;
+    --muted-foreground: #4b5563;
+    --destructive: #dc2626;
+    --destructive-foreground: #ffffff;
+
+    --border: #d1d5db;
+    --input: #e5e7eb;
+    --ring: #cbd5e1;
+    --radius: 0.5rem;
+  }
+
+  /* ===============================
+     VARIABLES (modo oscuro)
+     =============================== */
+  .dark {
+    --background: #0f172a;
+    --foreground: #f1f5f9;
+    --card: #1e293b;
+    --card-foreground: #f8fafc;
+    --popover: #1e293b;
+    --popover-foreground: #f8fafc;
+
+    --primary: #1d4ed8;
+    --primary-foreground: #f8fafc;
+    --secondary: #ea580c;
+    --secondary-foreground: #f8fafc;
+    --accent: #facc15;
+    --accent-foreground: #1e293b;
+
+    --muted: #334155;
+    --muted-foreground: #94a3b8;
+    --border: #334155;
+    --input: #475569;
+    --ring: #1d4ed8;
+  }
+}
+
+/* ===============================
+   BASE APLICADA A TODO EL DOCUMENTO
+   =============================== */
+@layer base {
+  html, body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: 'Inter', system-ui, sans-serif;
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    color: var(--primary);
+    font-weight: 700;
+  }
+
+  p {
+    line-height: 1.6;
+  }
+
+  button, input, select, textarea {
+    border: 1px solid var(--border);
+    background-color: var(--card);
+    color: var(--foreground);
+    border-radius: var(--radius);
+  }
+
+  a {
+    color: var(--primary);
+    text-decoration: none;
+  }
+
+  a:hover {
+    color: var(--secondary);
+  }
+}
+
+/* ===============================
+   CLASES DE APOYO
+   =============================== */
+.border-border {
+  border-color: var(--border) !important;
+}
+
+.bg-background {
+  background-color: var(--background) !important;
+}
+
+.text-foreground {
+  color: var(--foreground) !important;
+}
+
+.border-input {
+  border-color: var(--input) !important;
+}
+
+.ring-ring {
+  box-shadow: 0 0 0 2px var(--ring);
+}
+
+/* ===============================
+   COMPONENTES VISUALES KRAKEN
+   =============================== */
+.btn-primary {
+  background-color: var(--primary);
+  color: var(--primary-foreground);
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius);
+  font-weight: 600;
+  transition: all 0.2s ease-in-out;
+}
+
+.btn-primary:hover {
+  background-color: var(--secondary);
+  color: var(--secondary-foreground);
+}
+
+.card {
+  background-color: var(--card);
+  color: var(--card-foreground);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+}
+
+/* ===============================
+   ACCESIBILIDAD
+   =============================== */
+.accessible-mode {
+  font-size: 120% !important;
+}
+
+.accessible-mode button {
+  min-height: 48px !important;
+  min-width: 48px !important;
+  font-size: 1.1em !important;
+}
+
+.accessible-mode .text-xs {
+  font-size: 0.9rem !important;
+}
+
+.accessible-mode .text-sm {
+  font-size: 1rem !important;
+}
+
+.accessible-mode input,
+.accessible-mode textarea {
+  min-height: 48px !important;
+  font-size: 1.1em !important;
+}
+
+/* ===============================
+   ANIMACIONES Y TRANSICIONES
+   =============================== */
+@keyframes pulse-slow {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+.animate-pulse-slow {
+  animation: pulse-slow 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+* {
+  transition: all 0.2s ease-in-out;
+}
+
+/* ===============================
+   ESTILOS DE FOCO Y CONTRASTE
+   =============================== */
+button:focus,
+input:focus,
+textarea:focus,
+select:focus {
+  outline: 2px solid #3b82f6;
+  outline-offset: 2px;
+}
+
+@media (prefers-contrast: high) {
+  .bg-blue-50 { background-color: #ffffff; }
+  .text-gray-600 { color: #000000; }
+  .border-gray-200 { border-color: #000000; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+
